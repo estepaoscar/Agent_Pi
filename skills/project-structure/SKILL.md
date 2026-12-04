@@ -1,32 +1,25 @@
 ---
 name: project-structure
-description: "Crea la estructura base de un proyecto para Agent Pi: AGENTS.md, .agents/skills/ y la guía para definir skills. Úsala al organizar, inicializar o reorganizar una carpeta de trabajo, o al añadir skills nuevas."
+description: "Crea la estructura base de un proyecto con AGENTS.md y skills en .agents/skills/ (estándar Agent Skills, portable). Úsala al organizar, inicializar o reorganizar una carpeta o añadir skills."
 ---
 
-# Estructura de proyectos para Agent Pi
-
-## Estructura a crear
+# Estructura de proyectos (Agent Skills)
 
 ```
-<nombre-proyecto>/
-├── AGENTS.md            ← en la raíz, contexto que Pi carga siempre
-└── .agents/
-    └── skills/
-        └── <nombre-skill>/SKILL.md   ← una carpeta por skill; su SKILL.md dentro
+<proyecto>/
+├── AGENTS.md
+└── .agents/skills/<skill>/SKILL.md
 ```
 
-- `AGENTS.md` va en la raíz, no dentro de `.agents/`.
-- Una carpeta por skill, cada una con su `SKILL.md`. No se ponen `SKILL.md` sueltos.
-- `scripts/`, `references/`, `assets/` dentro de una skill son opcionales.
-- El `name` del frontmatter debe coincidir con el nombre de su carpeta.
-- Ruta por ubicación: global en `~/.pi/agent/skills/<skill>/SKILL.md`; de proyecto en `carpeta-proyecto/.agents/skills/<skill>/SKILL.md`.
+- `AGENTS.md` en la raíz; `name` del frontmatter = nombre de carpeta.
+- Subcarpetas `scripts/`, `references/`, `assets/` opcionales.
+- Global: `~/.agents/skills/<skill>/SKILL.md` (universal) o `~/.pi/agent/skills/` (Pi).
+- Proyecto: `.agents/skills/` requiere confianza. Evita duplicar nombres.
 
-## Paso 1: Pregunta antes de crear
+## Paso 1: Preguntar
+No crear aún. Preguntar: carpeta/proyecto, stack, comandos de arranque y pruebas, idioma/tono, convenciones, skills y su función (proyecto o global). No inventar; confirmar.
 
-No crees nada aún. Pregunta al usuario, en su idioma y tono: carpeta/nombre del proyecto, lenguaje/stack, comandos de arranque y pruebas, idioma y tono de comunicación, convenciones de código, skills que necesita y qué hace cada una, si son de proyecto o globales. No inventes respuestas; si no sabe algo, deja el placeholder. Confirma antes de crear.
-
-## Paso 2: Crea los archivos con esa información
-
-1. Crea `AGENTS.md` con los datos que dio el usuario, en su idioma y tono.
-2. Por cada skill pedida, crea `<ruta>/<nombre>/SKILL.md` (proyecto o global según corresponda) con frontmatter `name` + `description` e instrucciones basadas en lo que contó.
-3. Muestra el árbol de lo creado.
+## Paso 2: Crear
+1. `AGENTS.md` con lo aportado.
+2. Por skill: `<ruta>/<nombre>/SKILL.md` con `name` + `description` e instrucciones.
+3. Mostrar el árbol final.
